@@ -1,0 +1,23 @@
+# Build directories
+build/
+build-*/
+out/
+.vs/
+
+# Compiled binaries and artifacts
+*.exe
+*.dll
+*.lib
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.a
+*.o
+
+# Generated reports & temporary outputs
+*.json
+*.report.md
+reports/
+__pycache__/
+*.pyc

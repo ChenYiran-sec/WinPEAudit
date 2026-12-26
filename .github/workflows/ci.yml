@@ -1,0 +1,23 @@
+name: Windows x64 Build & E2E Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test-msvc:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure CMake (MSVC x64)
+        run: cmake -S . -B build-vs -A x64
+
+      - name: Build Release (MSVC x64)
+        run: cmake --build build-vs --config Release --parallel
+
+      - name: Run 4-Scenario E2E Verification Suite
+        run: python tests/run_e2e_tests.py --bin-dir build-vs/Release
